@@ -169,7 +169,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
         import { getFirestore, collection, getDocs, addDoc, onSnapshot, query, where, orderBy } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
         import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
-        import { firebaseConfig } from "../config/firebase-config.js";
+        import { firebaseConfig } from "./firebase-config.js";
 
         // Inicializa Firebase
         const app = initializeApp(firebaseConfig);
@@ -242,8 +242,16 @@
                     querySnapshot.forEach((doc) => {
                         const guestData = doc.data();
                         console.log('Datos del invitado:', guestData); // Para debug
-                        const displayName = guestData.displayName || guestData.name || 'Invitado';
-                        const tableNumber = guestData.table || 'No asignada';
+                        // Handle possible key typos/trailing spaces in Firestore document
+                        const rawDisplayName =
+                            guestData.displayName ??
+                            guestData['displayName '] ??
+                            guestData.name ??
+                            guestData['name '] ??
+                            guestData['DisplayName'] ??
+                            'Invitado';
+                        const displayName = (typeof rawDisplayName === 'string' ? rawDisplayName.trim() : 'Invitado');
+                        const tableNumber = guestData.table ?? guestData['table '] ?? 'No asignada';
                         tableResultDiv.innerText = `¡Hola ${displayName}! Tu mesa es la N° ${tableNumber}.`;
                     });
                 } else {
@@ -318,7 +326,7 @@
             });
         });
 
-        // Subir foto (solución temporal sin Firebase Storage)
+        // Subir foto a Firebase Storage y guardar la URL en Firestore
         photoUploadInput.addEventListener('change', async (e) => {
             const file = e.target.files[0];
             if (!file) return;
@@ -337,30 +345,35 @@
                 return;
             }
 
-            uploadStatusDiv.innerHTML = '<div class="loader"></div><p>Procesando foto...</p>';
-            
+            uploadStatusDiv.innerHTML = '<div class="loader"></div><p>Subiendo foto...</p>';
+
             try {
-                // Convertir imagen a base64 para almacenamiento temporal
-                const reader = new FileReader();
-                reader.onload = async function(event) {
-                    const imageData = event.target.result;
-                    
-                    // Guardar en Firestore con datos base64
-                    await addDoc(collection(db, "photos"), { 
-                        url: imageData, 
-                        createdAt: new Date(),
-                        fileName: file.name,
-                        isBase64: true
-                    });
-                    
-                    uploadStatusDiv.innerText = '¡Foto añadida con éxito!';
-                    setTimeout(() => { uploadStatusDiv.innerText = ''; }, 3000);
-                };
-                reader.readAsDataURL(file);
-                
+                // Nombre único y ruta en Storage
+                const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+                const storagePath = `gallery/${Date.now()}_${safeName}`;
+                const storageRef = ref(storage, storagePath);
+
+                // Subir archivo a Storage
+                await uploadBytes(storageRef, file, { contentType: file.type });
+
+                // Obtener URL pública de descarga
+                const downloadURL = await getDownloadURL(storageRef);
+
+                // Guardar documento en Firestore con la URL
+                await addDoc(collection(db, 'photos'), {
+                    url: downloadURL,
+                    createdAt: new Date(),
+                    fileName: file.name,
+                    storagePath: storagePath
+                });
+
+                uploadStatusDiv.innerText = '¡Foto subida con éxito!';
+                setTimeout(() => { uploadStatusDiv.innerText = ''; }, 3000);
+                // Limpiar input
+                photoUploadInput.value = '';
             } catch (error) {
-                console.error("Error al procesar la foto:", error);
-                uploadStatusDiv.innerText = 'Error al procesar la foto. Intenta de nuevo.';
+                console.error('Error al subir la foto:', error);
+                uploadStatusDiv.innerText = 'Error al subir la foto. Intenta de nuevo.';
                 setTimeout(() => { uploadStatusDiv.innerText = ''; }, 5000);
             }
         });

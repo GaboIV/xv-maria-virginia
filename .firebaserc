@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "xv-de-maria-virginia"
-  }
+    "default": "xv-de-maria-virginia",
+    "maria-virginia-15": "maria-virginia-15"
+  },
+  "targets": {},
+  "etags": {}
 }

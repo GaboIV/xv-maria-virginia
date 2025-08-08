@@ -1,5 +1,6 @@
 # Firebase Configuration (contains sensitive credentials)
 config/firebase-config.js
+public/firebase-config.js
 
 # Environment variables
 .env
