@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años - María Virginia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Tangerine:wght@700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+        }
+        .script-font {
+             font-family: 'Tangerine', cursive;
+        }
+        .hero-bg {
+            /* Imagen para computadoras */
+            background-image: url('https://images.justwatch.com/backdrop/203946373/s1920/tiana-y-el-sapo.avif');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Imagen para dispositivos móviles */
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-image: url('https://i.pinimg.com/originals/49/7f/67/497f67c127fb94354099b595972d0fe7.jpg');
+                background-size: cover;
+                background-position: center;
+            }
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        /* Estilo para el loader */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #10b981; /* Color esmeralda temático */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-emerald-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-emerald-900 bg-opacity-80 backdrop-blur-sm text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex justify-center items-center p-4 space-x-4 md:space-x-8 text-sm md:text-base">
+            <a href="#lugar" class="hover:text-yellow-300 transition-colors">La Fiesta</a>
+            <a href="#mesas" class="hover:text-yellow-300 transition-colors">Tu Mesa</a>
+            <a href="#deseos" class="hover:text-yellow-300 transition-colors">Deseos</a>
+            <a href="#galeria" class="hover:text-yellow-300 transition-colors">Galería</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white min-h-screen flex flex-col items-center justify-center text-center p-4 -mt-16">
+        <div class="bg-black bg-opacity-50 p-8 rounded-xl">
+            <p class="text-3xl mt-2">Mis XV Años</p>
+            <h1 class="script-font text-8xl md:text-9xl font-bold text-yellow-300">María Virginia</h1>
+            <div id="countdown" class="text-4xl mt-8 flex space-x-4 justify-center">
+                <div><span id="days"></span><p class="text-sm">Días</p></div>
+                <div><span id="hours"></span><p class="text-sm">Horas</p></div>
+                <div><span id="minutes"></span><p class="text-sm">Minutos</p></div>
+                <div><span id="seconds"></span><p class="text-sm">Segundos</p></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6 md:p-12">
+
+        <!-- Event Details Section -->
+        <section id="lugar" class="my-16 text-center">
+            <h2 class="text-4xl text-emerald-800 mb-8">La Gran Celebración</h2>
+            <p class="max-w-3xl mx-auto mb-8 text-lg">Inspirados en la magia de Nueva Orleans y un pantano encantado, te invitamos a celebrar junto a nosotros.</p>
+            <div class="flex justify-center">
+                <div class="card p-8 rounded-lg shadow-lg border border-emerald-200 max-w-2xl">
+                    <h3 class="text-3xl text-emerald-700 mb-4">Fiesta de Quince Años</h3>
+                    <p class="text-lg">Av. Metropolitana N° 162, Ate, Lima</p>
+                    <p class="font-bold mt-2 text-lg">Sábado, 11 de Octubre de 2025 - 8:00 PM</p>
+                    <div class="mt-6 flex flex-col sm:flex-row justify-center items-center gap-4">
+                        <a href="https://www.google.com/maps/search/?api=1&query=-12.029750,-76.926694" target="_blank" class="w-full sm:w-auto bg-emerald-600 text-white px-5 py-2 rounded-lg hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt-fill" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                           Google Maps
+                        </a>
+                        <a href="waze://?ll=-12.029750,-76.926694&navigate=yes" class="w-full sm:w-auto bg-blue-500 text-white px-5 py-2 rounded-lg hover:bg-blue-600 transition-colors flex items-center justify-center gap-2">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-car-front-fill" viewBox="0 0 16 16"><path d="M4 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm10 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM1.5 6a.5.5 0 0 0-.5.5v1.928a.5.5 0 0 0 .438.496l1.386.462A1.5 1.5 0 0 0 4.25 10h7.5a1.5 1.5 0 0 0 1.424-1.614L14.062 8.92a.5.5 0 0 0 .438-.496V6.5a.5.5 0 0 0-.5-.5h-11ZM3 5a1 1 0 0 0 1-1h8a1 1 0 0 0 1 1v1H3V5Z"/><path d="M2.52 11.437A.5.5 0 0 0 3 11.5h10a.5.5 0 0 0 .48-.563l-.335-1.348A.5.5 0 0 0 12.652 9H3.348a.5.5 0 0 0-.494.437L2.52 11.437ZM8 12a.5.5 0 0 0-.5.5v1.5a.5.5 0 0 0 1 0V12.5A.5.5 0 0 0 8 12Z"/></svg>
+                           Waze
+                        </a>
+                    </div>
+                </div>
+            </div>
+             <div class="mt-8">
+                <h3 class="text-2xl text-emerald-700 mb-2">Código de Vestimenta</h3>
+                <p class="text-lg">Elegante</p>
+            </div>
+        </section>
+        
+        <!-- Seating Chart Section -->
+        <section id="mesas" class="my-16 text-center bg-white p-8 rounded-lg shadow-xl">
+            <h2 class="text-4xl text-emerald-800 mb-4">Encuentra tu Mesa</h2>
+            <p class="mb-6 max-w-2xl mx-auto">Escribe tu nombre o el de tu familia para ver la mesa que te hemos asignado con mucho cariño.</p>
+            <div class="flex justify-center">
+                <input type="text" id="guestName" placeholder="Escribe tu nombre aquí..." class="border border-emerald-300 p-3 rounded-l-lg w-full max-w-md focus:ring-emerald-500 focus:border-emerald-500">
+                <button id="findTableBtn" class="bg-emerald-600 text-white px-6 py-3 rounded-r-lg hover:bg-emerald-700 transition-colors">Buscar</button>
+            </div>
+            <div id="tableResult" class="mt-6 text-2xl font-bold text-emerald-900 h-12"></div>
+        </section>
+
+        <!-- Guest Book Section -->
+        <section id="deseos" class="my-16 text-center">
+            <h2 class="text-4xl text-emerald-800 mb-8">Muro de los Deseos</h2>
+            <div class="bg-white p-8 rounded-lg shadow-xl max-w-3xl mx-auto">
+                <form id="wishForm">
+                    <input type="text" id="wisherName" placeholder="Tu nombre" class="w-full border border-emerald-300 p-3 rounded-lg mb-4" required>
+                    <textarea id="wishMessage" placeholder="Déjale un mensaje a María Virginia..." rows="4" class="w-full border border-emerald-300 p-3 rounded-lg mb-4" required></textarea>
+                    <button type="submit" class="bg-emerald-600 text-white px-8 py-3 rounded-lg hover:bg-emerald-700 transition-colors">Enviar mi Deseo</button>
+                </form>
+                 <div id="formConfirmation" class="mt-4 text-green-600 font-bold"></div>
+            </div>
+            <div id="wishesContainer" class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Los deseos se cargarán aquí -->
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section id="galeria" class="my-16 text-center">
+            <h2 class="text-4xl text-emerald-800 mb-8">Galería Colaborativa</h2>
+            <p class="mb-6 max-w-2xl mx-auto">¡Comparte tus mejores fotos de la fiesta! Sube tus imágenes aquí para que todos las veamos.</p>
+            <div class="bg-white p-8 rounded-lg shadow-xl max-w-3xl mx-auto">
+                <input type="file" id="photoUpload" accept="image/*" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-emerald-100 file:text-emerald-700 hover:file:bg-emerald-200"/>
+                <div id="uploadStatus" class="mt-4"></div>
+            </div>
+            <div id="galleryContainer" class="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Las fotos se cargarán aquí -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-6 bg-emerald-800 text-white">
+        <p>Hecho con ❤️ para María Virginia</p>
+        <p class="text-sm text-emerald-200 mt-2">Versión 1.2.1 | Última actualización: <span id="lastUpdate"></span></p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // =================================================================================
+        // FIREBASE ACTIVADO
+        // La página está conectada a Firebase para funcionalidades en tiempo real.
+        // - Búsqueda de invitados desde Firestore
+        // - Muro de deseos con sincronización en tiempo real
+        // - Galería de fotos con Firebase Storage
+        // =================================================================================
+
+        // Importa las funciones que necesitas de los SDKs
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { getFirestore, collection, getDocs, addDoc, onSnapshot, query, where, orderBy } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
+        import { firebaseConfig } from "../config/firebase-config.js";
+
+        // Inicializa Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        // Mostrar fecha y hora de última actualización
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const options = {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                timeZone: 'America/Lima'
+            };
+            const formattedDate = now.toLocaleDateString('es-ES', options);
+            document.getElementById('lastUpdate').textContent = formattedDate;
+        }
+        
+        // Actualizar la hora cada segundo
+        updateLastUpdateTime();
+        setInterval(updateLastUpdateTime, 1000);
+
+        // --- Countdown Timer ---
+        const countdownDate = new Date("Oct 11, 2025 20:00:00").getTime();
+        const countdownInterval = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("countdown").innerHTML = "¡El gran día llegó!";
+                return;
+            }
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+        }, 1000);
+
+        // ======================= FIREBASE: SEATING CHART =======================
+        const findTableBtn = document.getElementById("findTableBtn");
+        const guestNameInput = document.getElementById("guestName");
+        const tableResultDiv = document.getElementById("tableResult");
+
+        // Función para buscar mesa usando Firebase
+        async function findTable() {
+            const guestName = guestNameInput.value.toLowerCase().trim();
+            tableResultDiv.innerHTML = '<div class="loader"></div>';
+
+            if (!guestName) {
+                tableResultDiv.innerText = "Por favor, ingresa un nombre.";
+                return;
+            }
+            
+            try {
+                // Intentar con ambos nombres de campo por si hay variaciones
+                let q = query(collection(db, "guests"), where("searchableName", "array-contains", guestName));
+                let querySnapshot = await getDocs(q);
+                
+                // Si no encuentra nada, intentar con el otro nombre de campo
+                if (querySnapshot.empty) {
+                    q = query(collection(db, "guests"), where("searcheableName", "array-contains", guestName));
+                    querySnapshot = await getDocs(q);
+                }
+                
+                if (!querySnapshot.empty) {
+                    querySnapshot.forEach((doc) => {
+                        const guestData = doc.data();
+                        console.log('Datos del invitado:', guestData); // Para debug
+                        const displayName = guestData.displayName || guestData.name || 'Invitado';
+                        const tableNumber = guestData.table || 'No asignada';
+                        tableResultDiv.innerText = `¡Hola ${displayName}! Tu mesa es la N° ${tableNumber}.`;
+                    });
+                } else {
+                    tableResultDiv.innerText = "No encontramos tu nombre. Intenta de nuevo o contacta a los organizadores.";
+                }
+            } catch (error) {
+                console.error("Error al buscar invitado:", error);
+                tableResultDiv.innerText = "Hubo un error al buscar. Intenta de nuevo.";
+            }
+        }
+        
+        findTableBtn.addEventListener('click', findTable);
+        guestNameInput.addEventListener('keypress', (e) => e.key === 'Enter' && findTable());
+        
+        // ======================= FIREBASE: GUEST BOOK =======================
+        const wishForm = document.getElementById('wishForm');
+        const wishesContainer = document.getElementById('wishesContainer');
+        const formConfirmation = document.getElementById('formConfirmation');
+
+        // Cargar deseos desde Firebase
+        const wishesQuery = query(collection(db, "wishes"), orderBy("createdAt", "desc"));
+        onSnapshot(wishesQuery, (snapshot) => {
+            wishesContainer.innerHTML = '';
+            snapshot.forEach((doc) => {
+                const wish = doc.data();
+                const wishEl = document.createElement('div');
+                wishEl.className = 'bg-white p-6 rounded-lg shadow-lg text-left';
+                wishEl.innerHTML = `
+                    <p class="text-gray-700">"${wish.message}"</p>
+                    <p class="text-right font-bold text-emerald-600 mt-4">- ${wish.name}</p>
+                `;
+                wishesContainer.appendChild(wishEl);
+            });
+        });
+
+        // Guardar un nuevo deseo en Firebase
+        wishForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('wisherName').value;
+            const message = document.getElementById('wishMessage').value;
+            
+            try {
+                await addDoc(collection(db, "wishes"), { 
+                    name: name, 
+                    message: message, 
+                    createdAt: new Date() 
+                });
+                formConfirmation.innerText = '¡Gracias por tu mensaje!';
+                wishForm.reset();
+            } catch (error) {
+                console.error("Error al agregar el deseo: ", error);
+                formConfirmation.innerText = 'Hubo un error al enviar tu mensaje.';
+            }
+            setTimeout(() => { formConfirmation.innerText = ''; }, 3000);
+        });
+
+        // ======================= FIREBASE: PHOTO GALLERY =======================
+        const photoUploadInput = document.getElementById('photoUpload');
+        const uploadStatusDiv = document.getElementById('uploadStatus');
+        const galleryContainer = document.getElementById('galleryContainer');
+
+        // Cargar fotos desde Firebase
+        const photosQuery = query(collection(db, "photos"), orderBy("createdAt", "desc"));
+        onSnapshot(photosQuery, (snapshot) => {
+            galleryContainer.innerHTML = '';
+            snapshot.forEach((doc) => {
+                const photo = doc.data();
+                const imgEl = document.createElement('img');
+                imgEl.src = photo.url;
+                imgEl.className = 'w-full h-full object-cover rounded-lg shadow-md hover:scale-105 transition-transform duration-300';
+                galleryContainer.appendChild(imgEl);
+            });
+        });
+
+        // Subir foto (solución temporal sin Firebase Storage)
+        photoUploadInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Validar tipo de archivo
+            if (!file.type.startsWith('image/')) {
+                uploadStatusDiv.innerText = 'Por favor, selecciona solo archivos de imagen.';
+                setTimeout(() => { uploadStatusDiv.innerText = ''; }, 3000);
+                return;
+            }
+
+            // Validar tamaño (máximo 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                uploadStatusDiv.innerText = 'La imagen debe ser menor a 5MB.';
+                setTimeout(() => { uploadStatusDiv.innerText = ''; }, 3000);
+                return;
+            }
+
+            uploadStatusDiv.innerHTML = '<div class="loader"></div><p>Procesando foto...</p>';
+            
+            try {
+                // Convertir imagen a base64 para almacenamiento temporal
+                const reader = new FileReader();
+                reader.onload = async function(event) {
+                    const imageData = event.target.result;
+                    
+                    // Guardar en Firestore con datos base64
+                    await addDoc(collection(db, "photos"), { 
+                        url: imageData, 
+                        createdAt: new Date(),
+                        fileName: file.name,
+                        isBase64: true
+                    });
+                    
+                    uploadStatusDiv.innerText = '¡Foto añadida con éxito!';
+                    setTimeout(() => { uploadStatusDiv.innerText = ''; }, 3000);
+                };
+                reader.readAsDataURL(file);
+                
+            } catch (error) {
+                console.error("Error al procesar la foto:", error);
+                uploadStatusDiv.innerText = 'Error al procesar la foto. Intenta de nuevo.';
+                setTimeout(() => { uploadStatusDiv.innerText = ''; }, 5000);
+            }
+        });
+
+    </script>
+</body>
+</html>
