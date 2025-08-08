@@ -193,7 +193,7 @@ Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más det
 
 ## 👥 Autores
 
-- **Tu Nombre** - *Desarrollo inicial* - [TuGitHub](https://github.com/tu-usuario)
+- **Gabriel Caraballo** - *Desarrollo inicial* - [GaboIV](https://github.com/gaboiv)
 
 ## 🙏 Agradecimientos
 
@@ -205,8 +205,8 @@ Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más det
 ## 📞 Contacto
 
 Si tienes alguna pregunta o sugerencia, no dudes en contactarme:
-- Email: tu-email@ejemplo.com
-- GitHub: [@tu-usuario](https://github.com/tu-usuario)
+- Email: gabrielcaraballo1907@gmail.com
+- GitHub: [@gaboiv](https://github.com/gaboiv)
 
 ---
 
